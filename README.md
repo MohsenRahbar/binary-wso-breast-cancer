@@ -5,6 +5,7 @@ An experimental machine learning project exploring binary metaheuristic optimiza
 <p align="center">
   <img src="https://img.shields.io/badge/Python-Machine%20Learning-blue?style=flat-square" alt="Python Machine Learning">
   <img src="https://img.shields.io/badge/Algorithm-Binary%20WSO-purple?style=flat-square" alt="Binary WSO">
+  <img src="https://img.shields.io/badge/Jupyter-Notebook-orange?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter Notebook">
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
 </p>
 
