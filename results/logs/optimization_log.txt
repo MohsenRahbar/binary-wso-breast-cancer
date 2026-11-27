@@ -1,0 +1,42 @@
+White Shark Optimizer (WSO) - Optimization Log
+==================================================
+
+Dataset: Breast Cancer Wisconsin Diagnostic
+Algorithm: Binary White Shark Optimizer
+Population Size: 20
+Max Iterations: 50
+Random Seed: 42
+
+Objective Function:
+J(S) = α * E(S) + β * (|S| / d)
+
+--------------------------------------------------
+Optimization Started
+--------------------------------------------------
+
+Iteration: 1/50
+Best Fitness: ...
+Mean Fitness: ...
+Selected Features: ...
+Feature Count: ...
+
+Iteration: 2/50
+Best Fitness: ...
+Mean Fitness: ...
+Selected Features: ...
+Feature Count: ...
+
+...
+
+--------------------------------------------------
+Optimization Completed
+--------------------------------------------------
+
+Best Fitness: ...
+Selected Feature Count: ...
+Selected Feature Names:
+- feature_1
+- feature_2
+- ...
+
+Execution Time: ... seconds

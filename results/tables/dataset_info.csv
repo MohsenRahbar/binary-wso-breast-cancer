@@ -1,0 +1,7 @@
+,value
+dataset,Wisconsin Diagnostic Breast Cancer
+samples,569
+features,30
+malignant_samples,212
+benign_samples,357
+random_seed,42
