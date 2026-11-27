@@ -1,0 +1,29 @@
+[project]
+name = "binary-wso-breast-cancer"
+version = "0.1.0"
+description = "Binary White Shark Optimizer for feature selection in breast cancer classification using machine learning."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Mohsen Rahbar" }
+]
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "jupyter",
+    "notebook"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff"
+]
+
+[tool.ruff]
+line-length = 88

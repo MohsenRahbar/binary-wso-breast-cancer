@@ -1,60 +1,77 @@
 # Binary White Shark Optimizer for Breast Cancer Feature Selection
 
-An experimental machine learning project investigating metaheuristic feature selection using a Binary White Shark Optimizer (WSO) for breast cancer classification. The selected feature subsets are evaluated using a Support Vector Machine (SVM) classifier and compared against baseline feature-selection approaches.
+An experimental machine learning project exploring binary metaheuristic optimization for feature selection in breast cancer classification using the White Shark Optimizer (WSO) and Support Vector Machine (SVM).
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-Machine%20Learning-blue?style=flat-square" alt="Python Machine Learning">
+  <img src="https://img.shields.io/badge/Algorithm-Binary%20WSO-purple?style=flat-square" alt="Binary WSO">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
+</p>
+
+---
 
 ## Overview
 
-High-dimensional datasets may contain redundant or less informative features that increase model complexity without necessarily improving predictive performance.
+Feature selection is an important step in machine learning, particularly when working with datasets containing redundant, correlated, or less informative features. Reducing the feature space can potentially improve model efficiency, reduce complexity, and maintain or improve predictive performance.
 
-This project explores the use of a Binary White Shark Optimizer (WSO) to search for a compact subset of features from the Breast Cancer Wisconsin Diagnostic dataset. The optimization process aims to balance classification performance with feature-subset size.
+This project investigates the application of a Binary White Shark Optimizer (WSO) for feature selection on the Breast Cancer Wisconsin Diagnostic dataset. The optimization process searches for feature subsets while balancing classification performance and the number of selected features.
 
-The selected features are evaluated using a Support Vector Machine (SVM) classifier and compared with baseline approaches to investigate whether optimization can improve classification performance while reducing the number of input features.
+A Support Vector Machine (SVM) classifier is used to evaluate the selected subsets and compare the optimization-based approach with baseline classification and feature-selection methods.
+
+## Objectives
+
+- Establish baseline classification performance using all available features.
+- Explore conventional feature-selection approaches.
+- Implement a binary optimization approach based on the White Shark Optimizer.
+- Reduce the feature space while maintaining classification performance.
+- Compare the selected feature subset against baseline experiments.
+- Analyze the optimization process and experimental results.
 
 ## Dataset
 
-The project uses the **Breast Cancer Wisconsin Diagnostic (WDBC)** dataset provided by scikit-learn.
+The experiments use the Breast Cancer Wisconsin Diagnostic dataset available through `scikit-learn`.
 
-| Property | Value |
+| Property | Description |
 |---|---|
-| Dataset | Breast Cancer Wisconsin Diagnostic |
+| Dataset | Breast Cancer Wisconsin Diagnostic (WDBC) |
 | Samples | 569 |
-| Features | 30 |
+| Input Features | 30 |
 | Classes | 2 |
-| Classification Type | Binary classification |
-| Source | scikit-learn |
+| Task | Binary Classification |
+| Data Source | scikit-learn |
 
-The dataset contains measurements derived from breast mass digitized images and is used to classify samples into malignant and benign categories.
+The dataset contains numerical features computed from digitized images of breast mass samples. The target labels represent malignant and benign diagnoses.
 
 ## Methodology
 
-The project follows a sequential experimental workflow.
+The experimental workflow is divided into several stages.
 
 ### 1. Data Inspection
 
-The dataset is examined to understand its structure, feature distributions, class balance, and general characteristics before model training.
+The dataset is inspected to understand its structure, feature properties, target distribution, and general characteristics before model development.
 
 ### 2. Baseline Classification
 
-A Support Vector Machine (SVM) classifier is evaluated using the complete feature set to establish a baseline performance.
+An SVM classifier is trained using the complete feature set to establish a reference performance for the classification task.
 
 ### 3. Baseline Feature Selection
 
-Conventional feature-selection approaches are applied to evaluate the effect of reducing the feature space before classification.
+Baseline feature-selection methods are evaluated to investigate the effect of reducing the input feature space and to provide comparison points for the optimizer.
 
 ### 4. Binary White Shark Optimizer
 
-The Binary White Shark Optimizer is used to search for feature subsets represented by binary solutions.
+The Binary White Shark Optimizer is used to search for a subset of features.
 
-Each solution represents a feature subset:
+Each candidate solution is represented as a binary vector:
 
-- `1` — feature selected
-- `0` — feature excluded
+- `1` — feature is selected
+- `0` — feature is excluded
 
-The optimizer evaluates candidate solutions using a fitness function that balances classification error and the number of selected features.
+The optimizer searches for feature subsets that minimize a fitness function balancing classification error and subset size.
 
 ### Objective Function
 
-The optimization objective is defined as:
+The optimization objective is formulated as:
 
 \[
 J(S)=\alpha E(S)+\beta\frac{|S|}{d}
@@ -62,20 +79,20 @@ J(S)=\alpha E(S)+\beta\frac{|S|}{d}
 
 Where:
 
-- \(S\) is the selected feature subset.
-- \(E(S)\) is the classification error associated with the selected subset.
+- \(S\) represents the selected feature subset.
+- \(E(S)\) represents the classification error associated with the subset.
 - \(|S|\) is the number of selected features.
 - \(d\) is the total number of available features.
-- \(\alpha\) controls the importance of classification error.
+- \(\alpha\) controls the contribution of classification error.
 - \(\beta\) controls the feature-selection penalty.
 
-The objective encourages solutions that achieve low classification error while selecting fewer features.
+The objective is to find a feature subset that minimizes classification error while discouraging unnecessarily large feature sets.
 
-### 5. Evaluation
+### 5. Model Evaluation
 
-The selected feature subset is evaluated using an SVM classifier and compared with the baseline model trained on all features.
+The selected feature subset is evaluated using an SVM classifier and compared against the baseline model trained with all features.
 
-The evaluation includes:
+The evaluation metrics include:
 
 - Accuracy
 - Precision
@@ -84,10 +101,44 @@ The evaluation includes:
 - Confusion matrix
 - Number of selected features
 
+## Experimental Results
+
+The following table summarizes the current experimental results on the held-out test set.
+
+### Performance Comparison
+
+| Metric | Baseline SVM | WSO + SVM |
+|---|---:|---:|
+| Features | 30 | 17 |
+| Accuracy | 0.9737 | 0.9825 |
+| Precision | 1.0000 | 1.0000 |
+| Recall | 0.9286 | 0.9524 |
+| F1-score | 0.9630 | 0.9756 |
+
+### Confusion Matrices
+
+**Baseline SVM — 30 Features**
+
+```text
+[[72,  0],
+ [ 3, 39]]
+```
+
+**WSO + SVM — 17 Features**
+
+```text
+[[72,  0],
+ [ 2, 40]]
+```
+
+In the current experimental run, the WSO-based approach reduced the feature set from 30 to 17 features and achieved higher reported classification metrics than the baseline SVM.
+
+These results represent a preliminary experiment and should not be interpreted as conclusive evidence of generalization improvement. Repeated experiments and more robust validation are required.
+
 ## Project Structure
 
 ```text
-wso-breast-cancer/
+binary-wso-breast-cancer/
 │
 ├── article/
 │   └── review_article.pdf
@@ -96,160 +147,137 @@ wso-breast-cancer/
 │   ├── 01_data_inspection.ipynb
 │   ├── 02_baseline_svm.ipynb
 │   ├── 03_feature_selection_baselines.ipynb
-│   └── 04_binary_wso_final.ipynb
+│   ├── 04_binary_wso.ipynb
+│   ├── 04_binary_wso_final.ipynb
+│   └── results/
+│       └── dataset_info.csv
 │
 ├── results/
 │   ├── figures/
 │   ├── logs/
+│   │   └── optimization_log.txt
 │   └── tables/
+│       ├── baseline_svm.csv
+│       └── dataset_info.csv
 │
 ├── LICENSE
 ├── README.md
-└── requirements.txt
-````
-
-| Directory / File   | Description                                                     |
-| ------------------ | --------------------------------------------------------------- |
-| `article/`         | Research reference material                                     |
-| `notebooks/`       | Data inspection, experiments, baselines, and WSO implementation |
-| `results/figures/` | Experimental visualizations                                     |
-| `results/logs/`    | Optimization and experiment logs                                |
-| `results/tables/`  | Metrics and tabular results                                     |
-| `requirements.txt` | Python dependencies                                             |
-
-## **Installation**
-
-### **Requirements**
-
-- Python 3.10+
-- pip
-- Jupyter Notebook
-
-### **Clone the Repository**
-
-```
-git clone https://github.com/MohsenRahbar/wso-breast-cancer.git
-cd wso-breast-cancer
+└── pyproject.toml
 ```
 
-### **Create a Virtual Environment**
+| Path | Description |
+|---|---|
+| `article/` | Research reference material |
+| `notebooks/` | Data inspection, baseline experiments, and WSO implementation |
+| `notebooks/results/` | Notebook-generated dataset information |
+| `results/figures/` | Generated visualizations |
+| `results/logs/` | Experiment and optimization logs |
+| `results/tables/` | Metrics and tabular results |
+| `pyproject.toml` | Project metadata, dependencies, and tool configuration |
 
+## Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/MohsenRahbar/binary-wso-breast-cancer.git
+cd binary-wso-breast-cancer
 ```
+
+### Create a Virtual Environment
+
+```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate the virtual environment:
 
 **Linux / macOS**
 
-```
+```bash
 source .venv/bin/activate
 ```
 
 **Windows**
 
-```
+```powershell
 .venv\Scripts\activate
 ```
 
-### **Install Dependencies**
+### Install the Project
 
-```
-pip install -r requirements.txt
+Install the project and its dependencies defined in `pyproject.toml`:
+
+```bash
+pip install -e .
 ```
 
-### **Start Jupyter Notebook**
+### Launch Jupyter
 
-```
+```bash
 jupyter notebook
 ```
 
-Open the notebooks directory and execute the notebooks in the order listed below.
+## Usage
 
-## **Usage**
+The notebooks are organized according to the experimental workflow.
 
-The experiments are organized into separate notebooks to make the workflow easier to follow and reproduce.
+| Notebook | Purpose |
+|---|---|
+| `01_data_inspection.ipynb` | Dataset inspection and exploratory analysis |
+| `02_baseline_svm.ipynb` | Baseline SVM classification using all features |
+| `03_feature_selection_baselines.ipynb` | Baseline feature-selection experiments |
+| `04_binary_wso.ipynb` | Earlier WSO implementation and experimentation |
+| `04_binary_wso_final.ipynb` | Final WSO experiment and feature-subset evaluation |
 
-| Notebook                               | Description                                             |
-| -------------------------------------- | ------------------------------------------------------- |
-| `01_data_inspection.ipynb`             | Dataset inspection and exploratory analysis             |
-| `02_baseline_svm.ipynb`                | Baseline classification using all available features    |
-| `03_feature_selection_baselines.ipynb` | Evaluation of baseline feature-selection approaches     |
-| `04_binary_wso_final.ipynb`            | Binary WSO optimization and selected-feature evaluation |
+For a complete experimental workflow, run the notebooks in sequence, starting with dataset inspection and ending with the final WSO experiment.
 
-For reproducibility, execute the notebooks sequentially, beginning with data inspection and ending with the WSO experiment.
+## Results and Visualization
 
-## **Results**
+Experiment outputs are organized under the `results/` directory.
 
-The following results represent the current experimental run using a held-out test set.
+The directory is intended to contain generated artifacts such as:
 
-### **Model Comparison**
-
-| Metric            | Baseline SVM (30 Features) | WSO + SVM (17 Features) |
-| ----------------- | -------------------------- | ----------------------- |
-| Accuracy          | 0.9737                     | 0.9825                  |
-| Precision         | 1.0000                     | 1.0000                  |
-| Recall            | 0.9286                     | 0.9524                  |
-| F1-score          | 0.9630                     | 0.9756                  |
-| Selected Features | 30                         | 17                      |
-
-### **Confusion Matrices**
-
-**Baseline SVM**
-
-```
-[[72,  0],
- [ 3, 39]]
-```
-
-**WSO + SVM**
-
-```
-[[72,  0],
- [ 2, 40]]
-```
-
-The WSO-based feature-selection experiment reduced the feature set from 30 to 17 features while producing better metrics in the current test run.
-
-These results are preliminary and should not be interpreted as definitive evidence of generalization improvement. More extensive experiments with repeated runs, cross-validation, and statistical analysis are required.
-
-## **Results and Visualization**
-
-The `results/` directory is intended to contain generated experimental outputs, including:
-
-- Performance comparison tables
-- Feature-selection results
+- Classification performance tables
+- Feature-selection comparisons
 - Optimization logs
-- Convergence plots
+- Convergence curves
 - Confusion matrices
-- Other experiment-specific visualizations
+- Experimental visualizations
 
-Results should be generated from actual experiment executions rather than manually populated with assumed values.
+Results and visualizations should be generated from actual experiment executions to maintain reproducibility and traceability.
 
-## **Limitations**
+## Limitations
 
-- The current evaluation is based on a single experimental split.
-- Metaheuristic optimization can be sensitive to random initialization and parameter settings.
-- The current implementation is experimental and should not be considered a verified reproduction of every detail of the original WSO algorithm.
-- The observed performance differences require further validation through repeated experiments and more robust evaluation procedures.
-- The dataset is relatively small and does not represent the full complexity of real-world clinical environments.
+- The current performance comparison is based on a single held-out evaluation split.
+- Metaheuristic optimization can be affected by random initialization and optimizer parameter settings.
+- The implementation is experimental and has not been established as an exact reproduction of every detail of the original WSO algorithm.
+- The current results require validation across multiple independent runs.
+- The dataset is relatively small and does not represent the full variability of real-world clinical data.
+- Improved performance on the current test split does not establish clinical applicability.
 
-## **Future Work**
+## Future Work
 
-Potential directions for further development include:
+Potential directions for further investigation include:
 
 - Repeated stratified cross-validation
-- Multiple independent WSO runs
+- Multiple independent optimizer runs
 - Statistical significance testing
 - Parameter sensitivity analysis
-- Comparison with additional metaheuristic feature-selection algorithms
-- Improved optimization stability
-- Detailed convergence analysis
-- More robust feature-subset evaluation
+- Comparison with additional metaheuristic algorithms
+- Optimization stability analysis
+- Convergence behavior analysis
+- Robust evaluation of selected feature subsets
 
-## **References**
+## References
 
-- Breast Cancer Wisconsin Diagnostic dataset — scikit-learn
-- White Shark Optimizer (WSO) research reference — available in `article/`
+- Breast Cancer Wisconsin Diagnostic dataset — `scikit-learn`
+- White Shark Optimizer (WSO) — research reference included in `article/`
 
-**Disclaimer:** This project is intended for educational and research purposes only. It is not a medical diagnostic system and should not be used for clinical decision-making.
+## Disclaimer
+
+This project is intended for educational and research purposes only. It is not a medical diagnostic system and must not be used for clinical decision-making.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
